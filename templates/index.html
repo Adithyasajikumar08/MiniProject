@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Home - PhishHunt{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <!-- Hero Section -->
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold text-primary">
+                <i class="fas fa-shield-alt me-3"></i>PhishHunt
+            </h1>
+            <p class="lead">Intelligent Phishing Detection Tool</p>
+            <p class="text-muted">Analyze URLs to detect potential phishing attempts using advanced machine learning and pattern recognition techniques.</p>
+        </div>
+
+        <!-- URL Analysis Form -->
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-search me-2"></i>URL Analysis
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('analyze_url') }}" id="urlForm">
+                    <div class="mb-3">
+                        <label for="url" class="form-label">Enter URL to analyze:</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-link"></i>
+                            </span>
+                            <input type="url" 
+                                   class="form-control form-control-lg" 
+                                   id="url" 
+                                   name="url" 
+                                   placeholder="https://example.com"
+                                   required>
+                            <button class="btn btn-primary btn-lg" type="submit" id="analyzeBtn">
+                                <i class="fas fa-search me-2"></i>Analyze
+                            </button>
+                        </div>
+                        <div class="form-text">
+                            Enter any URL to check for phishing indicators and security risks.
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Quick Examples -->
+                <div class="mt-4">
+                    <h6>Quick Examples:</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-outline-secondary btn-sm" onclick="fillExample('https://www.google.com')">
+                            Google
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" onclick="fillExample('https://g00gle.com')">
+                            Suspicious
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" onclick="fillExample('https://bit.ly/abc123')">
+                            Short URL
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" onclick="fillExample('https://192.168.1.1')">
+                            IP Address
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="row mt-5">
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">AI-Powered Analysis</h5>
+                        <p class="card-text">Uses machine learning algorithms to detect sophisticated phishing patterns and techniques.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-shield-alt fa-3x text-success mb-3"></i>
+                        <h5 class="card-title">Real-time Detection</h5>
+                        <p class="card-text">Instant analysis with comprehensive security checks including SSL, domain age, and more.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-chart-line fa-3x text-warning mb-3"></i>
+                        <h5 class="card-title">Detailed Reports</h5>
+                        <p class="card-text">Get comprehensive reports with risk scores, warnings, and detailed analysis results.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Section -->
+        <div class="card mt-5">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-code me-2"></i>API Access
+                </h5>
+            </div>
+            <div class="card-body">
+                <p>Integrate PhishHunt into your applications using our REST API:</p>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Single URL Analysis:</h6>
+                        <code>POST /api/analyze</code>
+                        <pre class="bg-light p-2 mt-2"><code>{
+  "url": "https://example.com"
+}</code></pre>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Batch Analysis:</h6>
+                        <code>POST /api/batch</code>
+                        <pre class="bg-light p-2 mt-2"><code>{
+  "urls": ["https://example1.com", "https://example2.com"]
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function fillExample(url) {
+    document.getElementById('url').value = url;
+}
+
+// Form submission with loading state
+document.getElementById('urlForm').addEventListener('submit', function() {
+    const btn = document.getElementById('analyzeBtn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Analyzing...';
+    btn.disabled = true;
+});
+</script>
+{% endblock %}
+

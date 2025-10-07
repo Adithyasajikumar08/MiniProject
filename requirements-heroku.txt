@@ -1,0 +1,30 @@
+# PhishHunt - Heroku Production Requirements
+# Core dependencies for production deployment
+
+# Web framework
+Flask==2.3.3
+Werkzeug==2.3.7
+
+# HTTP requests
+requests==2.31.0
+urllib3==2.0.7
+
+# URL parsing and validation
+tldextract==5.1.1
+
+# Domain information
+python-whois==0.8.0
+
+# SSL certificate validation
+cryptography==41.0.7
+
+# Additional utilities
+python-dateutil==2.8.2
+pytz==2023.3
+
+# Production server
+gunicorn==21.2.0
+
+# Optional: Data processing (if needed)
+# pandas>=1.5.0,<2.0.0
+# numpy>=1.21.0,<1.25.0

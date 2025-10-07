@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}Examples - PhishHunt{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <h1 class="display-4 fw-bold text-primary mb-4">
+            <i class="fas fa-list me-3"></i>Example URLs
+        </h1>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">Test PhishHunt with these sample URLs</h3>
+                <p class="card-text">
+                    Click on any URL below to analyze it with PhishHunt. These examples demonstrate different 
+                    types of URLs and their expected risk levels.
+                </p>
+            </div>
+        </div>
+
+        <div class="row">
+            {% for example in sample_urls %}
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="card-title">{{ example.description }}</h5>
+                            <span class="badge 
+                                {% if example.expected_risk == 'SAFE' %}bg-success
+                                {% elif example.expected_risk == 'LOW' %}bg-primary
+                                {% elif example.expected_risk == 'MEDIUM' %}bg-warning
+                                {% elif example.expected_risk == 'HIGH' %}bg-danger
+                                {% else %}bg-dark{% endif %}">
+                                {{ example.expected_risk }}
+                            </span>
+                        </div>
+                        <p class="card-text">
+                            <code class="text-break">{{ example.url }}</code>
+                        </p>
+                        <button class="btn btn-primary" onclick="analyzeExample('{{ example.url }}')">
+                            <i class="fas fa-search me-2"></i>Analyze This URL
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="card mt-5">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-lightbulb me-2"></i>Understanding the Examples
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Safe URLs:</h6>
+                        <ul>
+                            <li><strong>Google.com</strong> - Legitimate, well-known domain</li>
+                            <li><strong>HTTPS</strong> - Secure connection</li>
+                            <li><strong>Established domain</strong> - Long history and reputation</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Suspicious URLs:</h6>
+                        <ul>
+                            <li><strong>Typosquatting</strong> - g00gle.com (character substitution)</li>
+                            <li><strong>URL Shorteners</strong> - bit.ly (hides destination)</li>
+                            <li><strong>IP Addresses</strong> - 192.168.1.1 (not domain name)</li>
+                            <li><strong>Suspicious TLDs</strong> - .tk domains (often used for phishing)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-shield-alt me-2"></i>Common Phishing Techniques
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6><i class="fas fa-eye me-2"></i>Visual Deception</h6>
+                        <ul class="small">
+                            <li>Character substitution (0 for O, 1 for l)</li>
+                            <li>Homograph attacks (xn-- domains)</li>
+                            <li>Extra characters in domain names</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6><i class="fas fa-link me-2"></i>URL Manipulation</h6>
+                        <ul class="small">
+                            <li>URL shortening services</li>
+                            <li>Subdomain abuse</li>
+                            <li>Path-based deception</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6><i class="fas fa-globe me-2"></i>Domain Tricks</h6>
+                        <ul class="small">
+                            <li>Suspicious TLDs (.tk, .ml, .ga)</li>
+                            <li>IP addresses instead of domains</li>
+                            <li>Very new domains</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>How to Stay Safe
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Before Clicking:</h6>
+                        <ul>
+                            <li>Hover over links to see the actual destination</li>
+                            <li>Check for HTTPS in the address bar</li>
+                            <li>Look for the lock icon in your browser</li>
+                            <li>Verify the domain name carefully</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>General Tips:</h6>
+                        <ul>
+                            <li>Never enter passwords on suspicious sites</li>
+                            <li>Use two-factor authentication when available</li>
+                            <li>Keep your browser and OS updated</li>
+                            <li>Use a password manager</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function analyzeExample(url) {
+    // Fill the form and submit
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = '{{ url_for("analyze_url") }}';
+    
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = 'url';
+    input.value = url;
+    
+    form.appendChild(input);
+    document.body.appendChild(form);
+    form.submit();
+}
+</script>
+{% endblock %}
+

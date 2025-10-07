@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}About - PhishHunt{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <h1 class="display-4 fw-bold text-primary mb-4">
+            <i class="fas fa-info-circle me-3"></i>About PhishHunt
+        </h1>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">What is PhishHunt?</h3>
+                <p class="card-text">
+                    PhishHunt is an intelligent phishing detection tool that analyzes URLs to identify potential security threats. 
+                    Using advanced machine learning algorithms and pattern recognition techniques, it provides comprehensive 
+                    security analysis to help users make informed decisions about website safety.
+                </p>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">How It Works</h3>
+                <p class="card-text">Our detection system employs multiple analysis methods:</p>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>URL Structure Analysis</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Domain Reputation Check</li>
+                            <li><i class="fas fa-check text-success me-2"></i>SSL Certificate Validation</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Typosquatting Detection</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>URL Shortening Detection</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Domain Age Analysis</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Pattern Recognition</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Keyword Analysis</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">Detection Methods</h3>
+                <div class="accordion" id="methodsAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading1">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                                URL Structure Analysis
+                            </button>
+                        </h2>
+                        <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#methodsAccordion">
+                            <div class="accordion-body">
+                                Analyzes the structure of URLs to detect suspicious patterns such as excessive subdomains, 
+                                unusual characters, and abnormally long domain names that are commonly used in phishing attacks.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading2">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                                Domain Reputation
+                            </button>
+                        </h2>
+                        <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#methodsAccordion">
+                            <div class="accordion-body">
+                                Checks domain characteristics including TLD reputation, IP address usage, and homograph attacks 
+                                to identify potentially malicious domains.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading3">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                                SSL Certificate Validation
+                            </button>
+                        </h2>
+                        <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#methodsAccordion">
+                            <div class="accordion-body">
+                                Validates SSL certificates to ensure they are valid, not expired, and not self-signed, 
+                                which are common indicators of phishing sites.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading4">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                                Typosquatting Detection
+                            </button>
+                        </h2>
+                        <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#methodsAccordion">
+                            <div class="accordion-body">
+                                Identifies typosquatting attempts where attackers register domains with slight variations 
+                                of legitimate domain names to trick users.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">Risk Levels</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge bg-success me-3" style="width: 60px;">SAFE</span>
+                            <small>0-20 points - No significant risks detected</small>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge bg-primary me-3" style="width: 60px;">LOW</span>
+                            <small>21-40 points - Minor concerns, generally safe</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge bg-warning me-3" style="width: 60px;">MEDIUM</span>
+                            <small>41-60 points - Exercise caution</small>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge bg-danger me-3" style="width: 60px;">HIGH</span>
+                            <small>61-80 points - High risk, avoid if possible</small>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge bg-dark me-3" style="width: 60px;">CRITICAL</span>
+                            <small>81-100 points - Extremely dangerous</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">API Documentation</h3>
+                <p class="card-text">
+                    PhishHunt provides a REST API for integration with other applications and services.
+                </p>
+                <h5>Endpoints:</h5>
+                <ul>
+                    <li><code>POST /api/analyze</code> - Analyze a single URL</li>
+                    <li><code>POST /api/batch</code> - Analyze multiple URLs</li>
+                </ul>
+                <h5>Example Request:</h5>
+                <pre class="bg-light p-3"><code>curl -X POST http://localhost:5000/api/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://example.com"}'</code></pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title">Disclaimer</h3>
+                <p class="card-text">
+                    PhishHunt is a tool designed to help identify potential phishing threats, but it should not be 
+                    the only factor in determining website safety. Always exercise caution when browsing the internet 
+                    and never enter sensitive information unless you're certain of a website's authenticity. 
+                    The tool is provided "as is" without warranty of any kind.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
